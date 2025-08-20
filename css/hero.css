@@ -1,0 +1,193 @@
+.hero-section {
+  height: calc(100vh - 7rem);
+}
+.hero-container {
+  width: 100%;
+  height: calc(100vh - 7rem);
+  position: relative;
+}
+
+#prev-pic,
+#next-pic {
+  font-size: 4rem;
+  background-color: rgba(174, 174, 174, 0.648);
+  backdrop-filter: blur(10px);
+  border: 3px solid var(--border-color);
+  rotate: 45deg;
+  padding: 1rem;
+  cursor: pointer;
+  transition: 0.4s all ease;
+  z-index: 3;
+  @media only screen and (max-width: 50em) {
+    display: none;
+  }
+}
+
+.hero-container button i {
+  display: inline-block;
+  color: var(--text-color);
+  rotate: -45deg;
+}
+
+#prev-pic:hover,
+#next-pic:hover {
+  border-color: var(--text-color);
+}
+
+#prev-pic {
+  position: absolute;
+  top: 50%;
+  left: -6rem;
+  transform: translate(-50%);
+  transition: 0.5s all ease;
+}
+
+#next-pic {
+  position: absolute;
+  top: 50%;
+  right: -6rem;
+  transform: translateY(-50%);
+  transition: 0.5s all ease;
+}
+
+#prev-pic.loaded {
+  left: 6rem;
+}
+
+#next-pic.loaded {
+  right: 6rem;
+}
+
+.img-wrapper {
+  width: 100%;
+  height: calc(100vh - 7rem);
+  position: absolute;
+  overflow: hidden;
+}
+
+.img-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: 0.4s all ease;
+}
+
+.hero__slider-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: blur(5px);
+  transform: scale(1);
+  visibility: hidden;
+  transition: opacity 1s ease-in-out, filter 1.5s ease, transform 6s ease;
+}
+
+.hero__slider-img.active {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1.1);
+  visibility: visible;
+  z-index: 1;
+}
+
+.hero-container-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  text-align: center;
+  padding: 2rem;
+  backdrop-filter: blur(5px);
+  border-radius: 1rem;
+  width: 90%;
+  max-width: 900px;
+}
+
+.hero-container-title {
+  font-size: 5rem;
+  margin-bottom: 4rem;
+  color: var(--text-color);
+  animation: fadeOut 1s ease;
+  animation-delay: 2.5s;
+  text-shadow: 1px 1px 0px var(--background-color);
+  @media only screen and (max-width: 50em) {
+    font-size: 3rem;
+  }
+}
+
+.hero-container-paragraph {
+  font-size: 3rem;
+  font-weight: 700;
+  animation: blinkIn 1s ease;
+  animation-delay: 2.5s;
+  text-shadow: 1px 1px 0px var(--background-color);
+  @media only screen and (max-width: 50em) {
+    font-size: 1.6rem;
+  }
+}
+
+#button-cta {
+  display: inline-block;
+  text-decoration: none;
+  rotate: 0deg;
+  color: var(--text-color);
+  margin-top: 4rem;
+  border-radius: 1rem;
+  animation: getUp 2s ease;
+  animation-delay: 2.5s;
+  padding: 0.6rem 3rem;
+  font-size: 3rem;
+  background-color: var(--background-color);
+  backdrop-filter: blur(10px);
+  border: 3px solid transparent;
+  transition: 0.4s all ease;
+  cursor: pointer;
+  @media only screen and (max-width: 50em) {
+    font-size: 1.6rem;
+  }
+}
+
+#button-cta:hover {
+  background-color: var(--text-color);
+  color: var(--background-color);
+  border-color: var(--border-color);
+}
+
+@keyframes fadeOut {
+  0% {
+    transform: scale(2);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes getUp {
+  0% {
+    opacity: 0;
+    transform: translateY(5rem);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blinkIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

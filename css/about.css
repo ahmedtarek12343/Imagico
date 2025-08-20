@@ -1,0 +1,135 @@
+.section-about {
+  padding: 15rem 0;
+  overflow: hidden;
+}
+
+.section-container {
+  max-width: 130rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.about-title {
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  color: var(--text-color);
+
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.seperator-img {
+  max-width: 10rem;
+  display: block;
+  margin-inline: auto;
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="light"] .seperator-img {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(20%) saturate(1020%)
+    hue-rotate(81deg) brightness(94%) contrast(89%);
+}
+
+.about-heading {
+  font-size: 6rem;
+  margin-top: 2rem;
+
+  @media only screen and (max-width: 50em) {
+    font-size: 3rem;
+  }
+}
+
+.about-paragraph {
+  font-size: 1.6rem;
+  max-width: 45rem;
+  margin: 2rem 0;
+  line-height: 1.7;
+  margin-inline: auto;
+}
+
+.about-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  justify-items: center;
+
+  @media only screen and (max-width: 50em) {
+    margin-top: 10rem;
+    gap: 25rem;
+  }
+}
+
+.about-images-wrapper {
+  position: relative;
+  width: 285px;
+}
+
+.about-image-1 {
+  position: absolute;
+  z-index: -1;
+  width: 140px;
+  height: 436px;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  transition: 0.5s all ease;
+  transition-delay: 0.4s;
+}
+
+html[data-theme="light"] .about-image-1 img {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(20%) saturate(1020%)
+    hue-rotate(81deg) brightness(94%) contrast(89%);
+}
+
+.about-image-1 img {
+  filter: brightness(0) invert(1);
+}
+
+.about-grid-item:nth-child(2) {
+  margin-top: 15rem;
+}
+
+.about-image-2 {
+  width: 285px;
+  height: 336px;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s ease all;
+}
+
+.about-image-2::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.05) 70%,
+    transparent 100%
+  );
+  transform: translateX(-150%);
+}
+
+.about-image-2:hover::after {
+  transform: translateX(150%);
+  transition: transform 1s ease;
+}
+
+.about-image-2:hover {
+  transform: scale(1.05);
+}
+
+.about-image-1.active {
+  transform: translateX(-50%) translateY(-50%) rotateY(180deg);
+}
+
+.about__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
